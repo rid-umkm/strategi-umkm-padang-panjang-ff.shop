@@ -1,0 +1,1 @@
+# strategi-umkm-padang-panjang-ff.shop
