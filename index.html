@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UMKM Padang Panjang</title>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #f97316 100%);
+    }
+    
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    
+    .btn-primary {
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      transform: scale(1.05);
+    }
+    
+    .product-card {
+      transition: all 0.3s ease;
+    }
+    
+    .product-card:hover {
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full">
+  <div id="app" class="w-full h-full overflow-auto bg-white"><!-- Navigation -->
+   <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex justify-between items-center h-16">
+      <div class="flex-shrink-0">
+       <h1 id="site-title" class="text-2xl font-bold text-purple-700">UMKM Padang Panjang</h1>
+      </div>
+      <div class="flex space-x-4"><button onclick="showPage('beranda')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-purple-700 hover:bg-purple-50">Beranda</button> <button onclick="showPage('profil')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-purple-700 hover:bg-purple-50">Profil UMKM</button> <button onclick="showPage('strategi')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-purple-700 hover:bg-purple-50">Strategi</button> <button onclick="showPage('edukasi')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-purple-700 hover:bg-purple-50">Edukasi</button> <button onclick="showPage('produk')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-purple-700 hover:bg-purple-50">Produk</button> <button onclick="showPage('tentang')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-purple-700 hover:bg-purple-50">Tentang</button>
+      </div>
+     </div>
+    </div>
+   </nav><!-- Beranda Page -->
+   <div id="beranda-page" class="page"><!-- Hero Section -->
+    <div class="gradient-bg text-white py-20">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 id="hero-title" class="text-5xl font-bold mb-4">Strategi Pemasaran Produk UMKM</h2>
+      <p id="hero-subtitle" class="text-3xl mb-8">Padang Panjang</p>
+      <p id="intro-text" class="text-xl max-w-3xl mx-auto">Platform digital untuk meningkatkan pemasaran dan penjualan produk UMKM lokal</p>
+     </div>
+    </div><!-- Content Section -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+     <div class="grid md:grid-cols-3 gap-8"><!-- Card 1 -->
+      <div class="bg-white rounded-lg shadow-lg p-6 card-hover border-t-4 border-blue-500">
+       <div class="text-4xl mb-4">
+        🏪
+       </div>
+       <h3 class="text-2xl font-bold text-gray-800 mb-3">Pengantar UMKM</h3>
+       <p class="text-gray-600 leading-relaxed">Padang Panjang memiliki beragam UMKM yang menjadi tulang punggung ekonomi lokal. Dari kuliner khas hingga kerajinan tangan berkualitas.</p>
+      </div><!-- Card 2 -->
+      <div class="bg-white rounded-lg shadow-lg p-6 card-hover border-t-4 border-orange-500">
+       <div class="text-4xl mb-4">
+        🎯
+       </div>
+       <h3 class="text-2xl font-bold text-gray-800 mb-3">Tujuan Website</h3>
+       <p class="text-gray-600 leading-relaxed">Memberikan panduan lengkap strategi pemasaran digital untuk UMKM dan menjadi marketplace lokal yang menghubungkan pelaku usaha dengan konsumen.</p>
+      </div><!-- Card 3 -->
+      <div class="bg-white rounded-lg shadow-lg p-6 card-hover border-t-4 border-purple-500">
+       <div class="text-4xl mb-4">
+        ✨
+       </div>
+       <h3 class="text-2xl font-bold text-gray-800 mb-3">Manfaat Website</h3>
+       <p class="text-gray-600 leading-relaxed">Akses edukasi pemasaran gratis, katalog produk digital, jangkauan pasar lebih luas, dan peningkatan brand awareness UMKM lokal.</p>
+      </div>
+     </div><!-- CTA Section -->
+     <div class="mt-16 text-center">
+      <h3 class="text-3xl font-bold text-gray-800 mb-6">Siap Mengembangkan Bisnis UMKM Anda?</h3><button onclick="showPage('produk')" class="btn-primary bg-orange-500 text-white px-8 py-4 rounded-lg text-lg font-semibold shadow-lg hover:bg-orange-600"> Daftarkan Produk Sekarang </button>
+     </div>
+    </div>
+   </div><!-- Profil UMKM Page -->
+   <div id="profil-page" class="page hidden">
+    <div class="gradient-bg text-white py-12 mb-8">
+     <h2 class="text-4xl font-bold text-center">Profil UMKM Padang Panjang</h2>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16"><!-- Pengertian UMKM -->
+     <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-8 mb-8 shadow-md">
+      <h3 class="text-2xl font-bold text-gray-800 mb-4">📖 Pengertian UMKM</h3>
+      <p class="text-gray-700 leading-relaxed">UMKM (Usaha Mikro, Kecil, dan Menengah) adalah sektor usaha produktif milik perorangan atau badan usaha yang memenuhi kriteria usaha mikro, kecil, dan menengah sesuai UU No. 20 Tahun 2008. UMKM menjadi penggerak utama perekonomian nasional dan daerah.</p>
+     </div><!-- Peran UMKM -->
+     <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+      <h3 class="text-2xl font-bold text-gray-800 mb-6">💼 Peran UMKM Bagi Ekonomi Padang Panjang</h3>
+      <div class="grid md:grid-cols-2 gap-6">
+       <div class="flex items-start space-x-3">
+        <div class="text-2xl">
+         ✓
+        </div>
+        <div>
+         <h4 class="font-semibold text-gray-800 mb-1">Penyerapan Tenaga Kerja</h4>
+         <p class="text-gray-600">Membuka lapangan kerja bagi masyarakat lokal</p>
+        </div>
+       </div>
+       <div class="flex items-start space-x-3">
+        <div class="text-2xl">
+         ✓
+        </div>
+        <div>
+         <h4 class="font-semibold text-gray-800 mb-1">Peningkatan Pendapatan</h4>
+         <p class="text-gray-600">Meningkatkan pendapatan daerah dan masyarakat</p>
+        </div>
+       </div>
+       <div class="flex items-start space-x-3">
+        <div class="text-2xl">
+         ✓
+        </div>
+        <div>
+         <h4 class="font-semibold text-gray-800 mb-1">Pelestarian Budaya</h4>
+         <p class="text-gray-600">Menjaga produk dan kerajinan khas Padang Panjang</p>
+        </div>
+       </div>
+       <div class="flex items-start space-x-3">
+        <div class="text-2xl">
+         ✓
+        </div>
+        <div>
+         <h4 class="font-semibold text-gray-800 mb-1">Ekonomi Kerakyatan</h4>
+         <p class="text-gray-600">Mendorong pemerataan ekonomi masyarakat</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Jenis UMKM -->
+     <div class="mb-8">
+      <h3 class="text-2xl font-bold text-gray-800 mb-6">🏭 Jenis-Jenis UMKM di Padang Panjang</h3>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+       <div class="bg-orange-50 rounded-lg p-6 border-l-4 border-orange-500">
+        <div class="text-3xl mb-3">
+         🍜
+        </div>
+        <h4 class="font-bold text-gray-800 mb-2">Kuliner</h4>
+        <p class="text-gray-600 text-sm">Makanan khas Minang, kue tradisional, rendang, keripik balado</p>
+       </div>
+       <div class="bg-blue-50 rounded-lg p-6 border-l-4 border-blue-500">
+        <div class="text-3xl mb-3">
+         👗
+        </div>
+        <h4 class="font-bold text-gray-800 mb-2">Fashion</h4>
+        <p class="text-gray-600 text-sm">Pakaian adat, bordir, songket, busana muslim</p>
+       </div>
+       <div class="bg-purple-50 rounded-lg p-6 border-l-4 border-purple-500">
+        <div class="text-3xl mb-3">
+         🎨
+        </div>
+        <h4 class="font-bold text-gray-800 mb-2">Kerajinan</h4>
+        <p class="text-gray-600 text-sm">Sulaman, ukiran kayu, anyaman, souvenir khas</p>
+       </div>
+       <div class="bg-green-50 rounded-lg p-6 border-l-4 border-green-500">
+        <div class="text-3xl mb-3">
+         🌾
+        </div>
+        <h4 class="font-bold text-gray-800 mb-2">Pertanian</h4>
+        <p class="text-gray-600 text-sm">Kopi lokal, sayuran organik, hasil kebun</p>
+       </div>
+       <div class="bg-pink-50 rounded-lg p-6 border-l-4 border-pink-500">
+        <div class="text-3xl mb-3">
+             
+        </div>
+        <h4 class="font-bold text-gray-800 mb-2">Jasa</h4>
+        <p class="text-gray-600 text-sm">Salon, catering, fotografi, event organizer</p>
+       </div>
+       <div class="bg-yellow-50 rounded-lg p-6 border-l-4 border-yellow-500">
+        <div class="text-3xl mb-3">
+         🛍️
+        </div>
+        <h4 class="font-bold text-gray-800 mb-2">Retail</h4>
+        <p class="text-gray-600 text-sm">Toko kelontong, minimarket, toko oleh-oleh</p>
+       </div>
+      </div>
+     </div><!-- Tantangan -->
+     <div class="bg-red-50 rounded-lg p-8 border-l-4 border-red-500">
+      <h3 class="text-2xl font-bold text-gray-800 mb-4">⚠️ Tantangan Pemasaran UMKM Lokal</h3>
+      <ul class="space-y-3">
+       <li class="flex items-start space-x-3"><span class="text-red-500 font-bold">•</span> <span class="text-gray-700">Keterbatasan pengetahuan dan keterampilan pemasaran digital</span></li>
+       <li class="flex items-start space-x-3"><span class="text-red-500 font-bold">•</span> <span class="text-gray-700">Modal terbatas untuk promosi dan branding</span></li>
+       <li class="flex items-start space-x-3"><span class="text-red-500 font-bold">•</span> <span class="text-gray-700">Persaingan dengan produk dari luar daerah</span></li>
+       <li class="flex items-start space-x-3"><span class="text-red-500 font-bold">•</span> <span class="text-gray-700">Akses pasar yang masih terbatas secara geografis</span></li>
+       <li class="flex items-start space-x-3"><span class="text-red-500 font-bold">•</span> <span class="text-gray-700">Minimnya platform online untuk memasarkan produk lokal</span></li>
+      </ul>
+     </div>
+    </div>
+   </div><!-- Strategi Page -->
+   <div id="strategi-page" class="page hidden">
+    <div class="gradient-bg text-white py-12 mb-8">
+     <h2 class="text-4xl font-bold text-center mb-4">Strategi Pemasaran Produk UMKM</h2>
+     <p class="text-center text-lg">Panduan lengkap untuk meningkatkan penjualan dan jangkauan pasar</p>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+     <div class="grid md:grid-cols-2 gap-8"><!-- Strategi 1 -->
+      <div class="bg-white rounded-lg shadow-lg p-8 card-hover">
+       <div class="flex items-center mb-4">
+        <div class="bg-blue-500 text-white w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold mr-4">
+         1
+        </div>
+        <h3 class="text-xl font-bold text-gray-800">Pemasaran Digital (Social Media)</h3>
+       </div>
+       <ul class="space-y-2 text-gray-700">
+        <li>• Manfaatkan Instagram dan Facebook untuk promosi visual</li>
+        <li>• Buat konten menarik dan konsisten</li>
+        <li>• Gunakan hashtag lokal (#UMKMPadangPanjang)</li>
+        <li>• Interaksi aktif dengan followers</li>
+        <li>• Live streaming produk dan proses pembuatan</li>
+       </ul>
+      </div><!-- Strategi 2 -->
+      <div class="bg-white rounded-lg shadow-lg p-8 card-hover">
+       <div class="flex items-center mb-4">
+        <div class="bg-orange-500 text-white w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold mr-4">
+         2
+        </div>
+        <h3 class="text-xl font-bold text-gray-800">Marketplace Online</h3>
+       </div>
+       <ul class="space-y-2 text-gray-700">
+        <li>• Daftarkan produk di Shopee, Tokopedia, Bukalapak</li>
+        <li>• Optimalkan foto dan deskripsi produk</li>
+        <li>• Berikan pelayanan cepat dan responsif</li>
+        <li>• Manfaatkan fitur promosi marketplace</li>
+        <li>    Kumpulkan review positif dari pembeli</li>
+       </ul>
+      </div><!-- Strategi 3 -->
+      <div class="bg-white rounded-lg shadow-lg p-8 card-hover">
+       <div class="flex items-center mb-4">
+        <div class="bg-purple-500 text-white w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold mr-4">
+         3
+        </div>
+        <h3 class="text-xl font-bold text-gray-800">WhatsApp Marketing</h3>
+       </div>
+       <ul class="space-y-2 text-gray-700">
+        <li>• Buat WhatsApp Business untuk katalog produk</li>
+        <li>• Gunakan status WA untuk promosi</li>
+        <li>• Layanan pesan otomatis untuk respon cepat</li>
+        <li>• Broadcast promo ke pelanggan setia</li>
+        <li>• Manfaatkan fitur link WhatsApp di semua platform</li>
+       </ul>
+      </div><!-- Strategi 4 -->
+      <div class="bg-white rounded-lg shadow-lg p-8 card-hover">
+       <div class="flex items-center mb-4">
+        <div class="bg-green-500 text-white w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold mr-4">
+         4
+        </div>
+        <h3 class="text-xl font-bold text-gray-800">Kolaborasi &amp; Partnership</h3>
+       </div>
+       <ul class="space-y-2 text-gray-700">
+        <li>• Kerjasama dengan UMKM lain untuk paket bundling</li>
+        <li>• Titip produk di toko/kafe populer</li>
+        <li>• Ikut pameran dan bazar lokal</li>
+        <li>• Kolaborasi dengan influencer lokal</li>
+        <li>• Kemitraan dengan komunitas bisnis</li>
+       </ul>
+      </div><!-- Strategi 5 -->
+      <div class="bg-white rounded-lg shadow-lg p-8 card-hover">
+       <div class="flex items-center mb-4">
+        <div class="bg-pink-500 text-white w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold mr-4">
+         5
+        </div>
+        <h3 class="text-xl font-bold text-gray-800">Content Marketing</h3>
+       </div>
+       <ul class="space-y-2 text-gray-700">
+        <li>• Buat video tutorial produk</li>
+        <li>• Ceritakan story behind produk</li>
+        <li>• Testimoni pelanggan dalam bentuk video</li>
+        <li>• Before-after penggunaan produk</li>
+        <li>• Tips dan trik terkait produk Anda</li>
+       </ul>
+      </div><!-- Strategi 6 -->
+      <div class="bg-white rounded-lg shadow-lg p-8 card-hover">
+       <div class="flex items-center mb-4">
+        <div class="bg-yellow-600 text-white w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold mr-4">
+         6
+        </div>
+        <h3 class="text-xl font-bold text-gray-800">Loyalitas Pelanggan</h3>
+       </div>
+       <ul class="space-y-2 text-gray-700">
+        <li>• Program member atau kartu langganan</li>
+        <li>• Diskon khusus pelanggan setia</li>
+        <li>• Sistem poin reward pembelian</li>
+        <li>• Giveaway dan kontes berhadiah</li>
+        <li>• After sales service yang baik</li>
+       </ul>
+      </div>
+     </div>
+    </div>
+   </div><!-- Edukasi Page -->
+   <div id="edukasi-page" class="page hidden">
+    <div class="gradient-bg text-white py-12 mb-8">
+     <h2 class="text-4xl font-bold text-center mb-4">Edukasi Pemasaran UMKM</h2>
+     <p class="text-center text-lg">Video tutorial dari pakar untuk meningkatkan kemampuan pemasaran</p>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16"><!-- Video Section -->
+     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Video 1 -->
+      <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+       <div class="bg-gradient-to-r from-red-500 to-red-600 p-6 text-center">
+        <div class="text-white text-5xl mb-2">
+         ▶️
+        </div>
+        <p class="text-white font-semibold">Video 1</p>
+       </div>
+       <div class="p-6">
+        <h4 class="font-bold text-lg mb-3">Pemasaran Kreatif untuk UMKM (pembicara ahli)</h4><a href="https://www.youtube.com/watch?v=tV8Dk2zm2Rk" target="_blank" rel="noopener noreferrer" class="inline-block bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 transition font-semibold w-full text-center"> 👉 Tonton di YouTube </a>
+       </div>
+      </div><!-- Video 2 -->
+      <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+       <div class="bg-gradient-to-r from-blue-500 to-blue-600 p-6 text-center">
+        <div class="text-white text-5xl mb-2">
+         ▶️
+        </div>
+        <p class="text-white font-semibold">Video 2</p>
+       </div>
+       <div class="p-6">
+        <h4 class="font-bold text-lg mb-3">Marketing for Small Business: Expert Tips</h4><a href="https://www.youtube.com/watch?v=i4fWf-GNijc" target="_blank" rel="noopener noreferrer" class="inline-block bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 transition font-semibold w-full text-center"> 👉 Tonton di YouTube </a>
+       </div>
+      </div><!-- Video 3 -->
+      <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+       <div class="bg-gradient-to-r from-purple-500 to-purple-600 p-6 text-center">
+        <div class="text-white text-5xl mb-2">
+         ▶️
+        </div>
+        <p class="text-white font-semibold">Video 3</p>
+       </div>
+       <div class="p-6">
+        <h4 class="font-bold text-lg mb-3">Strategi Pemasaran Digital untuk UMKM</h4><a href="https://www.youtube.com/watch?v=90ei7ZFf8OQ" target="_blank" rel="noopener noreferrer" class="inline-block bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 transition font-semibold w-full text-center"> 👉 Tonton di YouTube </a>
+       </div>
+      </div><!-- Video 4 -->
+      <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+       <div class="bg-gradient-to-r from-green-500 to-green-600 p-6 text-center">
+        <div class="text-white text-5xl mb-2">
+         ▶️
+        </div>
+        <p class="text-white font-semibold">Video 4</p>
+       </div>
+       <div class="p-6">
+        <h4 class="font-bold text-lg mb-3">Digital Marketing untuk UMKM (panduan praktis)</h4><a href="https://www.youtube.com/watch?v=" target="_blank" rel="noopener noreferrer" class="inline-block bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 transition font-semibold w-full text-center"> 👉 Tonton di YouTube </a>
+       </div>
+      </div><!-- Video 5 -->
+      <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+       <div class="bg-gradient-to-r from-orange-500 to-orange-600 p-6 text-center">
+        <div class="text-white text-5xl mb-2">
+         ▶️
+        </div>
+        <p class="text-white font-semibold">Video 5</p>
+       </div>
+       <div class="p-6">
+        <h4 class="font-bold text-lg mb-3">Webinar Digital Marketing untuk UMKM</h4><a href="https://www.youtube.com/watch?v=x-U4C43vm8A" target="_blank" rel="noopener noreferrer" class="inline-block bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 transition font-semibold w-full text-center"> 👉 Tonton di YouTube </a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Produk Page -->
+   <div id="produk-page" class="page hidden">
+    <div class="gradient-bg text-white py-12 mb-8">
+     <h2 class="text-4xl font-bold text-center mb-4">Produk UMKM Padang Panjang</h2>
+     <p class="text-center text-lg">Marketplace produk lokal berkualitas</p>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16"><!-- Add Product Button -->
+     <div class="text-center mb-8"><button onclick="toggleProductForm()" class="btn-primary bg-orange-500 text-white px-8 py-3 rounded-lg font-semibold shadow-lg hover:bg-orange-600"> + Daftarkan Produk Anda </button>
+     </div><!-- Product Form -->
+     <div id="product-form" class="bg-white rounded-lg shadow-xl p-8 mb-8 hidden">
+      <h3 class="text-2xl font-bold text-gray-800 mb-6">Formulir Pendaftaran Produk</h3>
+      <script>
+       let uploadedImageBase64 = '';
+
+       function previewImage(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+         uploadedImageBase64 = e.target.result;
+
+         const preview = document.getElementById('image-preview');
+         preview.src = uploadedImageBase64;
+         preview.classList.remove('hidden');
+       };
+       reader.readAsDataURL(file);
+       }
+      </script>
+
+      <form onsubmit="handleSubmitProduct(event)" class="space-y-6">
+       <label for="product-image" class="block text-gray-700 font-semibold mb-2">
+              Foto Produk (Upload dari Galeri)
+       </label>
+
+       <input 
+        type="file" 
+        id="product-image" 
+        accept="image/*"
+        class="w-full px-4 py-3 border border-gray-300 rounded-lg"
+        onchange="previewImage(event)"
+       >
+
+       <img 
+        id="image-preview" 
+        class="mt-3 w-full h-48 object-cover rounded-lg hidden"
+       />
+
+       <p class="text-gray-500 text-sm mt-1">
+        Pilih foto dari galeri HP
+       </p>
+
+       <div><label for="product-name" class="block text-gray-700 font-semibold mb-2">Nama Produk *</label> <input type="text" id="product-name" required placeholder="Contoh: Rendang Rumahan" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+       </div>
+       <div><label for="product-price" class="block text-gray-700 font-semibold mb-2">Harga *</label> <input type="text" id="product-price" required placeholder="Contoh: Rp 50.000" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+       </div>
+       <div><label for="product-description" class="block text-gray-700 font-semibold mb-2">Deskripsi Produk *</label> <textarea id="product-description" required rows="4" placeholder="Jelaskan produk Anda..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"></textarea>
+       </div>
+       <div><label for="product-contact" class="block text-gray-700 font-semibold mb-2">Kontak WhatsApp *</label> <input type="tel" id="product-contact" required placeholder="08123456789" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+       </div>
+       <div><label for="product-category" class="block text-gray-700 font-semibold mb-2">Kategori *</label> <select id="product-category" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"> <option value="">Pilih Kategori</option> <option value="Kuliner">Kuliner</option> <option value="Fashion">Fashion</option> <option value="Kerajinan">Kerajinan</option> <option value="Pertanian">Pertanian</option> <option value="Jasa">Jasa</option> <option value="Retail">Retail</option> </select>
+       </div>
+       <div class="flex space-x-4"><button type="submit" id="submit-btn" class="flex-1 bg-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-700 transition"> Daftarkan Produk </button> <button type="button" onclick="toggleProductForm()" class="flex-1 bg-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-400 transition"> Batal </button>
+       </div>
+      </form>
+     </div><!-- Search and Filter -->
+     <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+      <div class="grid md:grid-cols-2 gap-4">
+       <div><label class="block text-gray-700 font-semibold mb-2">     Cari Produk</label> <input type="text" id="search-input" placeholder="Cari nama produk..." onkeyup="filterProducts()" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+       </div>
+       <div><label class="block text-gray-700 font-semibold mb-2">🏷️ Filter Kategori</label> <select id="category-filter" onchange="filterProducts()" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"> <option value="">Semua Kategori</option> <option value="Kuliner">Kuliner</option> <option value="Fashion">Fashion</option> <option value="Kerajinan">Kerajinan</option> <option value="Pertanian">Pertanian</option> <option value="Jasa">Jasa</option> <option value="Retail">Retail</option> </select>
+       </div>
+      </div>
+     </div><!-- Products Grid -->
+     <div id="products-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Products will be dynamically inserted here -->
+     </div><!-- Empty State -->
+     <div id="empty-state" class="text-center py-16">
+      <div class="text-6xl mb-4">
+       📦
+      </div>
+      <h3 class="text-2xl font-bold text-gray-600 mb-2">Belum Ada Produk</h3>
+      <p class="text-gray-500">Jadilah yang pertama mendaftarkan produk UMKM Anda!</p>
+     </div>
+    </div>
+   </div><!-- Tentang Page -->
+   <div id="tentang-page" class="page hidden">
+    <div class="gradient-bg text-white py-12 mb-8">
+     <h2 class="text-4xl font-bold text-center">Tentang Website</h2>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+     <div class="bg-gradient-to-r from-purple-50 to-blue-50 rounded-lg p-8 mb-8">
+      <h3 class="text-2xl font-bold text-gray-800 mb-4">🌐 Tentang Platform Ini</h3>
+      <p class="text-gray-700 leading-relaxed mb-4">Website Strategi Pemasaran Produk UMKM Padang Panjang adalah platform digital yang didedikasikan untuk mendukung pertumbuhan dan perkembangan UMKM lokal. Kami menyediakan panduan lengkap strategi pemasaran, edukasi digital marketing, dan marketplace untuk membantu pelaku UMKM memasarkan produk mereka secara online.</p>
+      <p class="text-gray-700 leading-relaxed">Platform ini dikembangkan dengan tujuan untuk menjembatani kesenjangan digital antara UMKM tradisional dengan pasar online modern, sehingga produk-produk berkualitas dari Padang Panjang dapat dikenal lebih luas.</p>
+     </div>
+     <div class="grid md:grid-cols-2 gap-8 mb-8">
+      <div class="bg-white rounded-lg shadow-lg p-6">
+       <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center"><span class="text-3xl mr-3">🎯</span> Visi</h3>
+       <p class="text-gray-700">Menjadi platform digital terdepan yang memberdayakan UMKM Padang Panjang untuk berkembang dan bersaing di era digital dengan strategi pemasaran yang efektif dan terukur.</p>
+      </div>
+      <div class="bg-white rounded-lg shadow-lg p-6">
+       <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center"><span class="text-3xl mr-3">🚀</span> Misi</h3>
+       <ul class="text-gray-700 space-y-2">
+        <li>• Memberikan edukasi pemasaran digital gratis</li>
+        <li>• Menyediakan marketplace lokal yang mudah diakses</li>
+        <li>• Meningkatkan visibilitas produk UMKM</li>
+        <li>• Mendukung transformasi digital UMKM</li>
+       </ul>
+      </div>
+     </div>
+     <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+      <h3 class="text-2xl font-bold text-gray-800 mb-6">✨ Fitur Unggulan</h3>
+      <div class="grid md:grid-cols-3 gap-6">
+       <div class="text-center">
+        <div class="text-4xl mb-3">
+         📚
+        </div>
+        <h4 class="font-bold text-gray-800 mb-2">Edukasi Lengkap</h4>
+        <p class="text-gray-600 text-sm">Video tutorial dan artikel dari pakar pemasaran</p>
+       </div>
+       <div class="text-center">
+        <div class="text-4xl mb-3">
+         🛍️
+        </div>
+        <h4 class="font-bold text-gray-800 mb-2">Marketplace Lokal</h4>
+        <p class="text-gray-600 text-sm">Platform jual beli khusus produk Padang Panjang</p>
+       </div>
+       <div class="text-center">
+        <div class="text-4xl mb-3">
+         💡
+        </div>
+        <h4 class="font-bold text-gray-800 mb-2">Strategi Marketing</h4>
+        <p class="text-gray-600 text-sm">Panduan lengkap strategi pemasaran digital</p>
+       </div>
+      </div>
+     </div>
+     <div class="bg-gradient-to-r from-orange-50 to-purple-50 rounded-lg p-8">
+      <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">📞 Hubungi Kami</h3>
+      <div class="text-center">
+       <p class="text-gray-700 mb-2">📧 Email: info@umkmpadangpanjang.com</p>
+       <p class="text-gray-700 mb-2">📱 WhatsApp: 0812-3456-7890</p>
+       <p class="text-gray-700 mb-4">📍 Alamat: Padang Panjang, Sumatera Barat</p>
+       <div class="flex justify-center space-x-4 mt-6"><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition">Instagram</a> <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">Facebook</a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Footer -->
+   <footer class="bg-gray-800 text-white py-8 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+     <p id="footer-text" class="mb-2">© 2024 UMKM Padang Panjang. Semua hak dilindungi.</p>
+     <p class="text-gray-400 text-sm">Platform Digital untuk Pemberdayaan UMKM Lokal</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    let allProducts = [];
+    let currentRecordCount = 0;
+
+    const defaultConfig = {
+      site_title: "UMKM Padang Panjang",
+      hero_title: "Strategi Pemasaran Produk UMKM",
+      hero_subtitle: "Padang Panjang",
+      intro_text: "Platform digital untuk meningkatkan pemasaran dan penjualan produk UMKM lokal",
+      footer_text: "© 2024 UMKM Padang Panjang. Semua hak dilindungi.",
+      background_color: "#ffffff",
+      primary_color: "#7c3aed",
+      secondary_color: "#f97316",
+      text_color: "#1f2937",
+      accent_color: "#3b82f6"
+    };
+
+    const dataHandler = {
+      onDataChanged(data) {
+        allProducts = data;
+        currentRecordCount = data.length;
+        renderProducts(data);
+      }
+    };
+
+    async function onConfigChange(config) {
+      document.getElementById('site-title').textContent = config.site_title || defaultConfig.site_title;
+      document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+      document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      document.getElementById('intro-text').textContent = config.intro_text || defaultConfig.intro_text;
+      document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+
+      document.body.style.backgroundColor = config.background_color || defaultConfig.background_color;
+    }
+
+    function showPage(pageName) {
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(page => page.classList.add('hidden'));
+      document.getElementById(pageName + '-page').classList.remove('hidden');
+
+      const navBtns = document.querySelectorAll('.nav-btn');
+      navBtns.forEach(btn => {
+        btn.classList.remove('bg-purple-100', 'text-purple-700');
+        btn.classList.add('text-gray-700');
+      });
+      event.target.classList.add('bg-purple-100', 'text-purple-700');
+      event.target.classList.remove('text-gray-700');
+    }
+
+    function toggleProductForm() {
+      const form = document.getElementById('product-form');
+      form.classList.toggle('hidden');
+      if (!form.classList.contains('hidden')) {
+        document.getElementById('product-form').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    async function handleSubmitProduct(event) {
+      event.preventDefault();
+
+      if (currentRecordCount >= 999) {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = 'fixed top-4 right-4 bg-red-500 text-white px-6 py-4 rounded-lg shadow-lg z-50';
+        alertDiv.textContent = 'Batas maksimal 999 produk telah tercapai. Silakan hapus produk lain terlebih dahulu.';
+        document.body.appendChild(alertDiv);
+        setTimeout(() => alertDiv.remove(), 5000);
+        return;
+      }
+
+      const submitBtn = document.getElementById('submit-btn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Mengirim...';
+
+      const productData = {
+        product_name: document.getElementById('product-name').value,
+        price: document.getElementById('product-price').value,
+        description: document.getElementById('product-description').value,
+        contact: document.getElementById('product-contact').value,
+        category: document.getElementById('product-category').value,
+        image_url: uploadedImageBase64 || 'https://via.placeholder.com/400x300?text=Produk+UMKM',
+        created_at: new Date().toISOString()
+      };
+
+      const result = await window.dataSdk.create(productData);
+
+      if (result.isOk) {
+        event.target.reset();
+        toggleProductForm();
+        
+        uploadedImageBase64 = '';
+        document.getElementById('image-preview').classList.add('hidden');
+
+        const successDiv = document.createElement('div');
+        successDiv.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-4 rounded-lg shadow-lg z-50';
+        successDiv.textContent = 'Produk berhasil didaftarkan!';
+        document.body.appendChild(successDiv);
+        setTimeout(() => successDiv.remove(), 3000);
+      } else {
+        const errorDiv = document.createElement('div');
+        errorDiv.className = 'fixed top-4 right-4 bg-red-500 text-white px-6 py-4 rounded-lg shadow-lg z-50';
+        errorDiv.textContent = 'Gagal mendaftarkan produk. Silakan coba lagi.';
+        document.body.appendChild(errorDiv);
+        setTimeout(() => errorDiv.remove(), 3000);
+      }
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Daftarkan Produk';
+    }
+
+    function renderProducts(products) {
+      const container = document.getElementById('products-container');
+      const emptyState = document.getElementById('empty-state');
+
+      if (products.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      
+      const existingCards = new Map(
+        [...container.children].map(el => [el.dataset.productId, el])
+      );
+
+      products.forEach(product => {
+        const productId = product.__backendId;
+        
+        if (existingCards.has(productId)) {
+          updateProductCard(existingCards.get(productId), product);
+          existingCards.delete(productId);
+        } else {
+          container.appendChild(createProductCard(product));
+        }
+      });
+
+      existingCards.forEach(el => el.remove());
+    }
+
+    function createProductCard(product) {
+      const card = document.createElement('div');
+      card.className = 'bg-white rounded-lg shadow-lg overflow-hidden product-card';
+      card.dataset.productId = product.__backendId;
+      card.dataset.productName = product.product_name.toLowerCase();
+      card.dataset.category = product.category;
+
+      card.innerHTML = `
+        <img src="${product.image_url}" alt="${product.product_name}" class="w-full h-48 object-cover" onerror="this.src='https://via.placeholder.com/400x300?text=Produk+UMKM'; this.alt='Gambar tidak tersedia';">
+        <div class="p-6">
+          <span class="inline-block bg-purple-100 text-purple-700 text-xs px-3 py-1 rounded-full mb-2">${product.category}</span>
+          <h3 class="font-bold text-xl text-gray-800 mb-2">${product.product_name}</h3>
+          <p class="text-orange-600 font-bold text-lg mb-3">${product.price}</p>
+          <p class="text-gray-600 text-sm mb-4">${product.description}</p>
+          <div class="flex space-x-2">
+            <a href="https://wa.me/${product.contact.replace(/\D/g, '')}?text=Halo, saya tertarik dengan produk ${encodeURIComponent(product.product_name)}" target="_blank" rel="noopener noreferrer" class="flex-1 bg-green-500 text-white px-4 py-2 rounded-lg text-center hover:bg-green-600 transition font-semibold">
+              💬 Chat Penjual
+            </a>
+            <button onclick="deleteProduct('${product.__backendId}')" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition">
+              🗑️
+            </button>
+          </div>
+        </div>
+      `;
+
+      return card;
+    }
+
+    function updateProductCard(card, product) {
+      const img = card.querySelector('img');
+      img.src = product.image_url;
+      img.alt = product.product_name;
+
+      card.querySelector('.inline-block').textContent = product.category;
+      card.querySelector('h3').textContent = product.product_name;
+      card.querySelector('.text-orange-600').textContent = product.price;
+      card.querySelector('.text-gray-600').textContent = product.description;
+
+      const whatsappLink = card.querySelector('a');
+      whatsappLink.href = `https://wa.me/${product.contact.replace(/\D/g, '')}?text=Halo, saya tertarik dengan produk ${encodeURIComponent(product.product_name)}`;
+
+      card.dataset.productName = product.product_name.toLowerCase();
+      card.dataset.category = product.category;
+    }
+
+    async function deleteProduct(backendId) {
+      const product = allProducts.find(p => p.__backendId === backendId);
+      if (!product) return;
+
+      const deleteBtn = event.target;
+      const originalText = deleteBtn.textContent;
+      deleteBtn.disabled = true;
+      deleteBtn.textContent = '⏳';
+
+      const result = await window.dataSdk.delete(product);
+
+      if (result.isOk) {
+        const successDiv = document.createElement('div');
+        successDiv.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-4 rounded-lg shadow-lg z-50';
+        successDiv.textContent = 'Produk berhasil dihapus!';
+        document.body.appendChild(successDiv);
+        setTimeout(() => successDiv.remove(), 3000);
+      } else {
+        const errorDiv = document.createElement('div');
+        errorDiv.className = 'fixed top-4 right-4 bg-red-500 text-white px-6 py-4 rounded-lg shadow-lg z-50';
+        errorDiv.textContent = 'Gagal menghapus produk. Silakan coba lagi.';
+        document.body.appendChild(errorDiv);
+        setTimeout(() => errorDiv.remove(), 3000);
+
+        deleteBtn.disabled = false;
+        deleteBtn.textContent = originalText;
+      }
+    }
+
+    function filterProducts() {
+      const searchTerm = document.getElementById('search-input').value.toLowerCase();
+      const categoryFilter = document.getElementById('category-filter').value;
+
+      const filtered = allProducts.filter(product => {
+        const matchesSearch = product.product_name.toLowerCase().includes(searchTerm);
+        const matchesCategory = !categoryFilter || product.category === categoryFilter;
+        return matchesSearch && matchesCategory;
+      });
+
+      renderProducts(filtered);
+    }
+
+    async function init() {
+      if (window.dataSdk) {
+        const initResult = await window.dataSdk.init(dataHandler);
+        if (!initResult.isOk) {
+          console.error('Failed to initialize data SDK');
+        }
+      }
+
+      if (window.elementSdk) {
+        await window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities: (config) => ({
+            recolorables: [
+              {
+                get: () => config.background_color || defaultConfig.background_color,
+                set: (value) => {
+                  config.background_color = value;
+                  window.elementSdk.setConfig({ background_color: value });
+                }
+              },
+              {
+                get: () => config.primary_color || defaultConfig.primary_color,
+                set: (value) => {
+                  config.primary_color = value;
+                  window.elementSdk.setConfig({ primary_color: value });
+                }
+              },
+              {
+                get: () => config.secondary_color || defaultConfig.secondary_color,
+                set: (value) => {
+                  config.secondary_color = value;
+                  window.elementSdk.setConfig({ secondary_color: value });
+                }
+              },
+              {
+                get: () => config.text_color || defaultConfig.text_color,
+                set: (value) => {
+                  config.text_color = value;
+                  window.elementSdk.setConfig({ text_color: value });
+                }
+              },
+              {
+                get: () => config.accent_color || defaultConfig.accent_color,
+                set: (value) => {
+                  config.accent_color = value;
+                  window.elementSdk.setConfig({ accent_color: value });
+                }
+              }
+            ],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ["site_title", config.site_title || defaultConfig.site_title],
+            ["hero_title", config.hero_title || defaultConfig.hero_title],
+            ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+            ["intro_text", config.intro_text || defaultConfig.intro_text],
+            ["footer_text", config.footer_text || defaultConfig.footer_text]
+          ])
+        });
+      }
+    }
+
+    init();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b97c45344cef91c',t:'MTc2NzY2NjM0OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
